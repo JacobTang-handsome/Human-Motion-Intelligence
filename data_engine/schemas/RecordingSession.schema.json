@@ -1,0 +1,48 @@
+{
+  "$defs": {
+    "RecordingSession": {
+      "additionalProperties": false,
+      "properties": {
+        "athlete_id": {
+          "type": "string"
+        },
+        "authorization_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "sport": {
+          "type": "string"
+        },
+        "time_origin": {
+          "enum": [
+            "session_relative",
+            "unix"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "athlete_id",
+        "session_id",
+        "sport"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/RecordingSession",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

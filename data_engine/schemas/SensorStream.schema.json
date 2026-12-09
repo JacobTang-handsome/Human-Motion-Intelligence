@@ -1,0 +1,399 @@
+{
+  "$defs": {
+    "DeviceProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "body_location": {
+          "type": "string"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "full_scale": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "modality": {
+          "enum": [
+            "imu",
+            "vision",
+            "emg",
+            "pressure",
+            "audio"
+          ],
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "nominal_hz": {
+          "type": "number"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "units": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "device_id",
+        "model",
+        "modality",
+        "body_location",
+        "nominal_hz",
+        "units"
+      ],
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "measured",
+            "reconstructed",
+            "estimated",
+            "simulated",
+            "pseudo_label",
+            "reference"
+          ],
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_row": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "source"
+      ],
+      "type": "object"
+    },
+    "RecordingSession": {
+      "additionalProperties": false,
+      "properties": {
+        "athlete_id": {
+          "type": "string"
+        },
+        "authorization_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "sport": {
+          "type": "string"
+        },
+        "time_origin": {
+          "enum": [
+            "session_relative",
+            "unix"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "athlete_id",
+        "session_id",
+        "sport"
+      ],
+      "type": "object"
+    },
+    "Sample": {
+      "additionalProperties": false,
+      "properties": {
+        "athlete_id": {
+          "type": "string"
+        },
+        "body_location": {
+          "type": "string"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock_domain": {
+          "type": "string"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "device_timestamp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "device_timestamp_unit": {
+          "type": "string"
+        },
+        "equipment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frame_id": {
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "imu",
+            "vision",
+            "emg",
+            "pressure",
+            "audio"
+          ],
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality_flags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "sequence": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "timestamp_ns": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "values": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "athlete_id",
+        "session_id",
+        "device_id",
+        "stream_id",
+        "device_timestamp",
+        "device_timestamp_unit",
+        "clock_domain",
+        "modality",
+        "frame_id",
+        "body_location",
+        "values",
+        "provenance"
+      ],
+      "type": "object"
+    },
+    "SensorStream": {
+      "additionalProperties": false,
+      "properties": {
+        "clock_domain": {
+          "type": "string"
+        },
+        "device": {
+          "$ref": "#/$defs/DeviceProfile"
+        },
+        "frame_id": {
+          "type": "string"
+        },
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/Sample"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "session": {
+          "$ref": "#/$defs/RecordingSession"
+        },
+        "stream_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "stream_id",
+        "session",
+        "device",
+        "frame_id",
+        "clock_domain",
+        "samples"
+      ],
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "method"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/SensorStream",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

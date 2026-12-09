@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "CalibrationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "athlete_id": {
+          "type": "string"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "required_actions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "session_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "athlete_id",
+        "session_id",
+        "device_id",
+        "reason",
+        "required_actions"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/CalibrationRequest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

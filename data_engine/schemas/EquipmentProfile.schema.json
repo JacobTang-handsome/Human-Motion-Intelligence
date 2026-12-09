@@ -1,0 +1,32 @@
+{
+  "$defs": {
+    "EquipmentProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment_id": {
+          "type": "string"
+        },
+        "frame_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "equipment_id",
+        "kind",
+        "frame_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/EquipmentProfile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

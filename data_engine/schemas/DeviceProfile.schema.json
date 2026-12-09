@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "DeviceProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "body_location": {
+          "type": "string"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "full_scale": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "modality": {
+          "enum": [
+            "imu",
+            "vision",
+            "emg",
+            "pressure",
+            "audio"
+          ],
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "nominal_hz": {
+          "type": "number"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "units": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "device_id",
+        "model",
+        "modality",
+        "body_location",
+        "nominal_hz",
+        "units"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/DeviceProfile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

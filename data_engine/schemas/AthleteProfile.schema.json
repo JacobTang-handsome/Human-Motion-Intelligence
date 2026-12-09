@@ -1,0 +1,24 @@
+{
+  "$defs": {
+    "AthleteProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "athlete_id": {
+          "type": "string"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "athlete_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/AthleteProfile",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
