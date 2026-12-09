@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HME Motion Replay</title>
+<style>
+  :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #0b131d; color: #e8f1f6 }
+  body { margin: 0 auto; padding: clamp(14px, 4vw, 48px); max-width: 1200px }
+  h1 { font-size: clamp(24px, 4vw, 40px); letter-spacing: -.04em; margin: 0 0 16px }
+  canvas { display: block; width: 100%; height: clamp(300px, 56vh, 650px); border: 1px solid #263d4a; border-radius: 12px; touch-action: none }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 16px 0 }
+  button, input { accent-color: #78e6ca } button { min-width: 80px; padding: 7px 12px }
+  #time { flex: 1; min-width: 130px } #status { font-variant-numeric: tabular-nums; color: #a5bec9 }
+  #views { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px }
+  #views label { display: grid; gap: 8px; background: #132332; padding: 12px; border-radius: 8px }
+  video { width: 100%; max-height: 272px } small { display: block; color: #a5bec9; margin-bottom: 12px }
+</style>
+</head>
+<body>
+<h1>Motion Replay</h1>
+<small id="source"></small>
+<canvas id="scene" aria-label="3D skeleton and equipment motion. Drag to orbit."></canvas>
+<div class="controls">
+  <button id="play" type="button">Play</button>
+  <input aria-label="Frame" id="time" type="range" min="0" value="0" step="1">
+  <output id="status" for="time"></output>
+</div>
+<div class="controls" id="layers">
+  <label><input id="skeleton" type="checkbox" checked> Skeleton</label>
+  <label><input id="vision" type="checkbox" checked> Equipment vision</label>
+  <label><input id="fusion" type="checkbox" checked> IMU fusion</label>
+</div>
+<div id="views"></div>
+<script id="animation" type="application/json">__ANIMATION__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("animation").textContent);
+const element = id => document.getElementById(id);
+const canvas = element("scene"), painter = canvas.getContext("2d");
+const time = element("time"), play = element("play"), status = element("status");
+const origin = data.timestamp_ns[0];
+const seconds = data.timestamp_ns.map(t => (t - origin) / 1e9);
+const frameIndices = seconds.map((_,i) => i);
+const names = new Map(data.joint_names.map((name, i) => [name, i]));
+const valid = point => point && point.every(Number.isFinite);
+const nearest = (rows, key, target) => {
+  let lo = 0, hi = rows.length;
+  while (lo < hi) {
+    const middle = (lo + hi) >> 1;
+    if (key(rows[middle]) < target) lo = middle + 1;
+    else hi = middle;
+  }
+  if (lo && (lo === rows.length || target-key(rows[lo-1]) <= key(rows[lo])-target)) lo--;
+  return rows[lo];
+};
+let yaw = -.5, tilt = .28, frame = 0, playStart, frameStart, running = false, drag;
+time.max = seconds.length - 1;
+element("source").textContent = data.provenance.kind + " · " + data.frame_id +
+  " · Drag the scene to orbit";
+const bounds = [[Infinity,Infinity,Infinity], [-Infinity,-Infinity,-Infinity]];
+const include = point => {
+  if (!valid(point)) return;
+  point.forEach((value, i) => {
+    bounds[0][i] = Math.min(bounds[0][i], value);
+    bounds[1][i] = Math.max(bounds[1][i], value);
+  });
+};
+data.positions_m.forEach(points => points.forEach(include));
+for (const row of [...data.equipment_vision, ...data.equipment_fused]) {
+  include(row.tail_m);
+  include(row.tip_m);
+}
+const center = bounds[0].map((value, i) => (value + bounds[1][i]) / 2);
+const diameter = Math.max(.2, Math.hypot(...bounds[1].map((value, i) => value-bounds[0][i])));
+const views = [];
+for (const name of Object.keys(data.videos)) {
+  const label = document.createElement("label"), input = document.createElement("input");
+  const video = document.createElement("video");
+  label.append("Load video for " + name, input, video);
+  input.type = "file";
+  input.accept = "video/*";
+  video.playsInline = true;
+  video.muted = true;
+  video.preload = "metadata";
+  input.onchange = () => {
+    if (video.src.startsWith("blob:")) URL.revokeObjectURL(video.src);
+    if (input.files[0]) video.src = URL.createObjectURL(input.files[0]);
+    else video.removeAttribute("src");
+  };
+  video.onloadedmetadata = render;
+  views.push([name, video]);
+  element("views").append(label);
+}
+function render() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
+    canvas.width = Math.round(w*dpr);
+    canvas.height = Math.round(h*dpr);
+  }
+  painter.setTransform(dpr, 0, 0, dpr, 0, 0);
+  painter.fillStyle = "#0e1b27";
+  painter.fillRect(0, 0, w, h);
+  const scale = .92 * Math.min(w,h) / diameter;
+  const project = point => {
+    const [x,y,z] = point.map((v,i) => v-center[i]);
+    const x2 = x*Math.cos(yaw) - y*Math.sin(yaw), depth = x*Math.sin(yaw) + y*Math.cos(yaw);
+    return [w/2 + scale*x2, h/2 - scale*(z*Math.cos(tilt) - depth*Math.sin(tilt))];
+  };
+  const line = (a,b,color,width) => {
+    if (!valid(a) || !valid(b)) return;
+    painter.beginPath();
+    painter.moveTo(...project(a));
+    painter.lineTo(...project(b));
+    painter.lineWidth = width;
+    painter.strokeStyle = color;
+    painter.stroke();
+  };
+  const dot = (a, color, radius) => {
+    if (!valid(a)) return;
+    painter.beginPath();
+    painter.arc(...project(a), radius, 0, Math.PI*2);
+    painter.fillStyle = color;
+    painter.fill();
+  };
+  const floor = bounds[0][2] - diameter*.04;
+  for (let i=-5; i<=5; i++) {
+    const x = center[0] + i*diameter/10, y = center[1] + i*diameter/10;
+    line([x,center[1]-diameter/2,floor],[x,center[1]+diameter/2,floor],"#1d3341",1);
+    line([center[0]-diameter/2,y,floor],[center[0]+diameter/2,y,floor],"#1d3341",1);
+  }
+  const t = data.timestamp_ns[frame], pose = data.positions_m[frame];
+  if (element("skeleton").checked) {
+    for (const [a,b] of data.bones) line(pose[names.get(a)], pose[names.get(b)], "#78e6ca", 3);
+    pose.forEach(point => dot(point, "#e2fff8", 3));
+  }
+  const visuals = [[data.equipment_vision, "vision", "#ffc47c"], [data.equipment_fused, "fusion", "#8eb9ff"]];
+  for (const [sequence,id,color] of visuals) {
+    if (!element(id).checked) continue;
+    const row = nearest(sequence, r => r.timestamp_ns, t);
+    if (!row || Math.abs(row.timestamp_ns-t) > 3e7) continue;
+    let prior;
+    for (const trail of sequence) {
+      if (trail.timestamp_ns < t-2e8) continue;
+      if (trail.timestamp_ns > t) break;
+      if (prior && trail.timestamp_ns-prior.timestamp_ns < 5e7) line(prior.tip_m,trail.tip_m,color,1);
+      prior = trail;
+    }
+    line(row.tail_m,row.tip_m,color,4);
+    dot(row.sensor_m,color,4);
+  }
+  const speed = nearest(data.equipment_fused, r => r.timestamp_ns, t);
+  status.textContent = seconds[frame].toFixed(3) + " s · frame " + (frame + 1) +
+    (speed && Math.abs(speed.timestamp_ns-t) < 3e7 ? " · tip " + Math.hypot(...speed.tip_velocity_m_s).toFixed(1) + " m/s" : "");
+  time.value = frame;
+  for (const [id, video] of views) {
+    if (!video.readyState) continue;
+    const frames = data.videos[id].frames;
+    const entry = nearest(frames, r => r.timestamp_ns, t);
+    const nativeTime = Math.max(0,(entry.raw_ns - frames[0].raw_ns)/1e9);
+    if (Math.abs(nativeTime-video.currentTime) > (running ? .047 : .001)) video.currentTime = nativeTime;
+  }
+}
+function stop() {
+  running = false;
+  play.textContent = "Play";
+  for (const [,video] of views) video.pause();
+}
+function tick(now) {
+  if (!running) return;
+  const elapsed = (now - playStart) / 1000 + frameStart;
+  frame = nearest(frameIndices, i => seconds[i], elapsed);
+  render();
+  if (elapsed >= seconds.at(-1)) stop();
+  else requestAnimationFrame(tick);
+}
+play.onclick = () => {
+  if (running) return stop();
+  if (frame >= seconds.length - 1) frame = 0;
+  render();
+  running = true;
+  play.textContent = "Pause";
+  for (const [,video] of views) if (video.readyState) video.play().catch(() => {});
+  playStart = performance.now();
+  frameStart = seconds[frame];
+  requestAnimationFrame(tick);
+};
+time.oninput = () => { stop(); frame = Number(time.value); render(); };
+element("layers").onchange = render;
+canvas.onpointerdown = event => {
+  canvas.setPointerCapture(event.pointerId);
+  drag = [event.clientX,event.clientY];
+};
+canvas.onpointermove = event => {
+  if (!drag) return;
+  yaw += (event.clientX-drag[0])*.012;
+  tilt = Math.max(-1.45, Math.min(1.45,tilt+(event.clientY-drag[1])*.012));
+  drag = [event.clientX,event.clientY];
+  render();
+};
+canvas.onlostpointercapture = () => { drag = null; };
+window.onresize = render;
+render();
+</script>
+</body>
+</html>
