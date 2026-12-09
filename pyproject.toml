@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hme-data-engine"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "HumanMotionEngine multimodal data and calibration pipeline"
+
+[project.optional-dependencies]
+dsp = ["scipy>=1.14,<2"]
+analytics = ["pyarrow>=19,<27", "duckdb>=1.2,<2"]
+
+[project.scripts]
+hme = "data_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["data_engine*"]
+
+[tool.setuptools.package-data]
+data_engine = ["schemas/*.json"]

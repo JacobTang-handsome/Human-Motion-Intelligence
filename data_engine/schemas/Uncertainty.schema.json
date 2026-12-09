@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "Uncertainty": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "method"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/Uncertainty",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

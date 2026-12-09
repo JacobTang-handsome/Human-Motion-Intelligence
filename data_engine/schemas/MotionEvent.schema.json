@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "MotionEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "athlete_id": {
+          "type": "string"
+        },
+        "coverage": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "end_ns": {
+          "type": "integer"
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality_flags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "start_ns": {
+          "type": "integer"
+        },
+        "stream_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "trigger_end_ns": {
+          "type": "integer"
+        },
+        "trigger_start_ns": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema_version",
+        "athlete_id",
+        "session_id",
+        "event_id",
+        "kind",
+        "start_ns",
+        "end_ns",
+        "trigger_start_ns",
+        "trigger_end_ns",
+        "stream_ids",
+        "coverage",
+        "quality_flags",
+        "provenance"
+      ],
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "measured",
+            "reconstructed",
+            "estimated",
+            "simulated",
+            "pseudo_label",
+            "reference"
+          ],
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_row": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "source"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/MotionEvent",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

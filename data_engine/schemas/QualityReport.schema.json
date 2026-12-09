@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "QualityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "estimated_missing_samples": {
+          "type": "integer"
+        },
+        "flagged_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "jitter_rms_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median_interval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sample_count": {
+          "type": "integer"
+        },
+        "schema_version": {
+          "enum": [
+            "0.1"
+          ]
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "sync_error_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sync_quality": {
+          "enum": [
+            "good",
+            "poor",
+            "unavailable",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "stream_id",
+        "sample_count",
+        "flagged_counts",
+        "estimated_missing_samples",
+        "median_interval_s",
+        "jitter_rms_s",
+        "sync_error_s",
+        "sync_quality",
+        "details"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/QualityReport",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
