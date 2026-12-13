@@ -1,0 +1,18 @@
+test_ambiguity (test_system.Tests.test_ambiguity) ... ok
+test_end_to_end (test_system.Tests.test_end_to_end) ... /opt/homebrew/Caskroom/miniconda/base/envs/ai/lib/python3.12/contextlib.py:144: UserWarning: The tensor attributes self.rnn._flat_weights[0], self.rnn._flat_weights[1], self.rnn._flat_weights[2], self.rnn._flat_weights[3] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+  next(self.gen)
+ok
+test_leakage (test_system.Tests.test_leakage) ... ok
+test_memory_database (test_system.Tests.test_memory_database) ... ok
+test_no_self_labels (test_system.Tests.test_no_self_labels) ... ok
+test_no_tag (test_system.Tests.test_no_tag) ... ok
+test_pa (test_system.Tests.test_pa) ... ok
+test_requests (test_system.Tests.test_requests) ... ok
+test_shared_samples (test_system.Tests.test_shared_samples) ... ok
+test_student_and_dropout (test_system.Tests.test_student_and_dropout) ... ok
+test_transaction (test_system.Tests.test_transaction) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.840s
+
+OK
