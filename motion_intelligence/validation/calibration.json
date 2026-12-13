@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1",
+  "request_id": "sim-p7-5-0",
+  "athlete_id": "p7",
+  "session_id": "p7-5",
+  "device_id": "sim-tag",
+  "reason": "uncertain arm, uncertain tool",
+  "required_actions": [
+    "repeat matched drill",
+    "collect 10",
+    "use watch",
+    "use vision",
+    "verify arm",
+    "verify tool"
+  ],
+  "calibration_id": "m1"
+}

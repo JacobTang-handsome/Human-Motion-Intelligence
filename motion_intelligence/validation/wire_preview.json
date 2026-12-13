@@ -1,0 +1,529 @@
+[
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "shoulder_x": 0.0
+    },
+    "units": {
+      "shoulder_x": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.015741522312932736,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "shoulder_y": 0.0
+    },
+    "units": {
+      "shoulder_y": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.015741522312932736,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "shoulder_z": 0.0
+    },
+    "units": {
+      "shoulder_z": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.015741522312932736,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "elbow_x": 0.23908327375160515
+    },
+    "units": {
+      "elbow_x": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.07112568662129265,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "elbow_y": 0.19733015028681006
+    },
+    "units": {
+      "elbow_y": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.07702084069666575,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "elbow_z": 0.0
+    },
+    "units": {
+      "elbow_z": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.015741522312932736,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "wrist_x": 0.32065037604818414
+    },
+    "units": {
+      "wrist_x": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.16934231536160715,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "wrist_y": 0.44420422309102214
+    },
+    "units": {
+      "wrist_y": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.10063260867151314,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "wrist_z": 0.0
+    },
+    "units": {
+      "wrist_z": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.015741522312932736,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "tip_x": 0.9130024514813615
+    },
+    "units": {
+      "tip_x": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.29815242876626025,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "tip_y": 0.9516675407111309
+    },
+    "units": {
+      "tip_y": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.22771311189907772,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "tip_z": 0.0
+    },
+    "units": {
+      "tip_z": "m"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.015741522312932736,
+      "unit": "m"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "upper_yaw": 0.6900151569588143
+    },
+    "units": {
+      "upper_yaw": "rad"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.33900341783824894,
+      "unit": "rad"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "fore_yaw": 1.2516884251326386
+    },
+    "units": {
+      "fore_yaw": "rad"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.39093353268610764,
+      "unit": "rad"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 470000000,
+    "frame_id": "world_z_up",
+    "values": {
+      "equipment_yaw": 0.7083663408691204
+    },
+    "units": {
+      "equipment_yaw": "rad"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.29265954629496693,
+      "unit": "rad"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 0,
+    "frame_id": "world_z_up",
+    "values": {
+      "peak_speed": 8.462008068307771
+    },
+    "units": {
+      "peak_speed": "m/s"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.9237147855156902,
+      "unit": "m/s"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "athlete_id": "p7",
+    "session_id": "p7-5",
+    "event_id": "p7-5-0",
+    "timestamp_ns": 0,
+    "frame_id": "world_z_up",
+    "values": {
+      "peak_time": 0.265
+    },
+    "units": {
+      "peak_time": "s"
+    },
+    "provenance": {
+      "schema_version": "0.1",
+      "kind": "estimated",
+      "source": "motion_intelligence/0.1/dtw:0",
+      "source_row": null,
+      "inputs": [
+        "simulated"
+      ],
+      "method": "planar candidate selection",
+      "review_id": null
+    },
+    "uncertainty": {
+      "schema_version": "0.1",
+      "method": "split conformal max residual half-width",
+      "value": 0.031483044625865486,
+      "unit": "s"
+    }
+  }
+]
